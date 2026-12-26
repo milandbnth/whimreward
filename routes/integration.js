@@ -27,7 +27,7 @@ export function requireWhimstackSecret(req, res, next) {
 
 router.use(requireWhimstackSecret);
 
-async function createOracleCustomer({ name, email }) {
+async function createOracleCustomer({ name, email, phone }) {
   const oraclePool = await getWhimdbPool();
   const connection = await oraclePool.getConnection();
 
@@ -38,6 +38,7 @@ async function createOracleCustomer({ name, email }) {
          whim_id,
          name,
          email,
+         phone,
          created_at
        FROM customers
        WHERE LOWER(email) = :email
@@ -54,7 +55,8 @@ async function createOracleCustomer({ name, email }) {
       whim_id: row[1],
       name: row[2],
       email: row[3],
-      created_at: row[4]
+      phone:row[4],
+      created_at: row[5]
     };
   };
 
@@ -69,9 +71,9 @@ async function createOracleCustomer({ name, email }) {
 
     try {
       await connection.execute(
-        `INSERT INTO customers (id, name, email)
-         VALUES (:id, :name, :email)`,
-        { id, name, email },
+        `INSERT INTO customers (id, name, email, phone)
+         VALUES (:id, :name, :email, :phone)`,
+        { id, name, email, phone },
         { autoCommit: true }
       );
     } catch (error) {

@@ -7,3 +7,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# WhimReward Oracle-to-Supabase sync state (server-local; do not commit)
+.state/
+.state/*

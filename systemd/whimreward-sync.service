@@ -1,0 +1,20 @@
+[Unit]
+Description=WhimReward Oracle to Supabase Transaction Sync
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/whimreward
+EnvironmentFile=/opt/whimreward/.env
+ExecStart=/usr/bin/node /opt/whimreward/scripts/sync-reward-transactions.js
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=60
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
